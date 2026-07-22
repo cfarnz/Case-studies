@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clay Farnsley — Case Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#ECE9E1;
+    --surface:#F6F4EE;
+    --surface-2:#E4E0D5;
+    --ink:#1A1B1E;
+    --slate:#56585E;
+    --faint:#83858B;
+    --rule:#D4CFC2;
+    --signal:#3538CD;
+    --signal-soft:#E4E4F6;
+    --ochre:#8A6A14;
+    --maxw:1180px;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Newsreader",Georgia,serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--signal);color:#fff}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  header.mast{border-bottom:1px solid var(--rule);background:var(--paper)}
+  .mast-top{display:flex;justify-content:space-between;align-items:baseline;
+    padding:22px 0;gap:20px;flex-wrap:wrap}
+  .mark{font-family:var(--mono);font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--slate)}
+  .mark b{color:var(--ink)}
+  .byline{font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--faint)}
+  .byline a{color:var(--faint);text-decoration:none;border-bottom:1px dotted var(--faint)}
+  .byline a:hover{color:var(--ink);border-color:var(--ink)}
+
+  .hero{padding:64px 0 30px;border-bottom:1px solid var(--rule)}
+  .hero .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--signal);margin:0 0 22px}
+  .hero h1{font-family:var(--display);font-weight:600;
+    font-size:clamp(40px,7vw,82px);line-height:.98;letter-spacing:-.02em;
+    margin:0;max-width:16ch}
+  .hero h1 em{font-family:var(--body);font-style:italic;font-weight:400;color:var(--slate)}
+  .hero .lede{font-size:clamp(18px,2.2vw,22px);color:var(--slate);
+    max-width:60ch;margin:26px 0 0}
+
+  .stats{display:flex;gap:46px;flex-wrap:wrap;padding:34px 0 4px}
+  .stat .n{font-family:var(--display);font-weight:600;font-size:34px;line-height:1}
+  .stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);margin-top:7px}
+
+  .filters{position:sticky;top:0;z-index:30;background:var(--paper);
+    border-bottom:1px solid var(--rule);padding:14px 0}
+  .filters .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .filters .label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);margin-right:6px}
+  .chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+    border:1px solid var(--rule);background:transparent;color:var(--slate);
+    padding:7px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip .c{margin-left:7px;opacity:.6}
+
+  .index{padding:8px 0 90px}
+  .case-row{display:grid;grid-template-columns:64px 1fr auto;gap:22px;
+    align-items:start;padding:26px 0;border-bottom:1px solid var(--rule);
+    cursor:pointer;transition:.18s;text-align:left;width:100%;background:none;
+    border-left:none;border-right:none;border-top:none;font:inherit;color:inherit}
+  .case-row:first-child{border-top:none}
+  .case-row:hover{padding-left:10px}
+  .case-row:hover .ttl{color:var(--signal)}
+  .case-row:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+  .case-row .code{font-family:var(--mono);font-size:13px;color:var(--faint);padding-top:5px}
+  .case-row .ttl{font-family:var(--display);font-weight:500;font-size:clamp(22px,3vw,30px);
+    line-height:1.08;letter-spacing:-.01em;transition:color .15s}
+  .case-row .sub{color:var(--slate);font-size:16.5px;margin-top:7px;max-width:62ch}
+  .case-row .meta{display:flex;flex-direction:column;align-items:flex-end;gap:9px;padding-top:5px}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--slate);border:1px solid var(--rule);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .arrow{font-family:var(--mono);font-size:18px;color:var(--faint);transition:.15s}
+  .case-row:hover .arrow{color:var(--signal);transform:translateX(3px)}
+
+  .reader{position:fixed;inset:0;z-index:100;background:var(--paper);
+    overflow-y:auto;display:none;animation:rise .32s cubic-bezier(.2,.7,.2,1)}
+  .reader.open{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .reader-bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--rule);
+    z-index:5}
+  .reader-bar .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+  .backbtn{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    background:none;border:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:9px;padding:6px 0}
+  .backbtn:hover{color:var(--signal)}
+  .backbtn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+
+  .article{max-width:760px;margin:0 auto;padding:54px 28px 120px}
+  .article .code{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--signal)}
+  .article h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,5.4vw,52px);
+    line-height:1.02;letter-spacing:-.02em;margin:18px 0 0}
+  .article .standfirst{font-size:21px;color:var(--slate);margin:22px 0 0;line-height:1.5}
+  .article .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+
+  .sec{margin-top:48px}
+  .sec > h3{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--rule);
+    display:flex;align-items:baseline;gap:10px}
+  .sec > h3 .ix{color:var(--faint)}
+  .sec p{margin:0 0 16px}
+  .sec p:last-child{margin-bottom:0}
+
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{position:relative;padding:9px 0 9px 26px;border-bottom:1px solid var(--rule)}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:18px;width:7px;height:7px;
+    background:var(--signal);border-radius:2px}
+
+  .funnel{display:flex;flex-direction:column;gap:0;margin:4px 0}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center}
+  .step .dot{font-family:var(--mono);font-size:12px;color:var(--paper);background:var(--ink);
+    width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .step .body{padding:9px 0}
+  .step .body .s{font-family:var(--display);font-weight:500;font-size:17px}
+  .step .body .d{font-size:15px;color:var(--slate)}
+  .connector{height:18px;margin-left:14px;border-left:2px dotted var(--rule)}
+  .step.end .dot{background:var(--signal)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .mcard{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 17px}
+  .mcard .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--signal);text-transform:uppercase}
+  .mcard .v{font-size:16px;color:var(--ink);margin-top:7px;line-height:1.4}
+
+  .callout{background:var(--signal-soft);border:1px solid #c9c9ef;border-radius:12px;
+    padding:20px 22px;margin:4px 0}
+  .callout .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:9px}
+  .callout p{margin:0 0 12px}.callout p:last-child{margin:0}
+
+  .qa{counter-reset:q}
+  .qa .item{padding:16px 0;border-bottom:1px solid var(--rule)}
+  .qa .item:last-child{border-bottom:none}
+  .qa .q{font-family:var(--display);font-weight:500;font-size:18px;display:flex;gap:12px}
+  .qa .q .qn{font-family:var(--mono);font-size:13px;color:var(--signal);padding-top:3px}
+  .qa .a{color:var(--slate);font-size:16.5px;margin-top:8px;padding-left:31px}
+
+  .answer-pill{display:inline-flex;align-items:baseline;gap:12px;background:var(--ink);
+    color:var(--paper);padding:14px 22px;border-radius:999px;margin:4px 0}
+  .answer-pill .l{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+  .answer-pill .v{font-family:var(--display);font-weight:600;font-size:24px}
+
+  .linkout{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;
+    letter-spacing:.06em;color:var(--signal);text-decoration:none;border-bottom:1px solid var(--signal-soft);
+    padding-bottom:2px}
+  .linkout:hover{border-color:var(--signal)}
+
+  footer{border-top:1px solid var(--rule);padding:40px 0 60px}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+  footer a{color:var(--faint);text-decoration:none;border-bottom:1px dotted var(--faint)}
+  footer a:hover{color:var(--ink);border-color:var(--ink)}
+
+  .empty{padding:60px 0;text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+
+  .prompt-banner{border:1px solid var(--ink);border-radius:14px;padding:20px 22px;margin:30px 0 4px;
+    background:var(--surface);position:relative}
+  .prompt-banner .lab{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--signal);display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .prompt-banner .lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);
+    box-shadow:0 0 0 4px var(--signal-soft)}
+  .prompt-banner .q{font-family:var(--body);font-style:italic;font-size:20px;line-height:1.5;color:var(--ink);margin:0}
+  .prompt-banner .ans{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+
+  @media(max-width:680px){
+    body{font-size:17px}
+    .case-row{grid-template-columns:46px 1fr;gap:14px}
+    .case-row .meta{grid-column:1/-1;flex-direction:row;align-items:center;padding-top:4px}
+    .arrow{display:none}
+    .stats{gap:30px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap mast-top">
+    <div class="mark"><b>Case Notebook</b> &nbsp;·&nbsp; Clay Farnsley</div>
+    <div class="byline">
+      <a href="mailto:cfarnz@gmail.com">cfarnz@gmail.com</a> &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/cfarnz">LinkedIn</a>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <p class="eyebrow">Proof of work, not a pitch</p>
+    <h1>How I turn ambiguous problems into <em>working systems</em>.</h1>
+    <p class="lede">A working notebook of things I've actually built, not just claimed. When something's manual and repeatable, my instinct is to build a system for it before I finish complaining about doing it by hand. These are two of those systems, start to finish.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<nav class="filters">
+  <div class="wrap" id="filterbar"></div>
+</nav>
+
+<main class="index">
+  <div class="wrap" id="list"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Clay Farnsley · Case Notebook</span>
+    <span><a href="https://skitter-production-d24.notion.site/Clay-Farnsley-Proof-of-Work-39e1144cdbd0818e835dcc324e0285b4">Full Proof of Work page</a></span>
+  </div>
+</footer>
+
+<!-- Reader overlay -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Case study">
+  <div class="reader-bar">
+    <div class="wrap">
+      <button class="backbtn" id="backbtn">← All cases</button>
+      <span class="byline" id="readerCode"></span>
+    </div>
+  </div>
+  <article class="article" id="article"></article>
+</div>
+
+<script>
+/* ============================================================
+   CONTENT — add or edit cases here.
+   Each case = { id, cat, title, sub, standfirst, sections:[...] }
+
+   Section types available:
+     {h:"Heading", type:"prose",   body:["paragraph", "paragraph"]}
+     {h:"Heading", type:"clean",   items:["bullet", "bullet"]}
+     {h:"Heading", type:"funnel",  steps:[{s:"Step", d:"detail", end:true?}]}
+     {h:"Heading", type:"metrics", cards:[{k:"Key", v:"value"}]}
+     {h:"Heading", type:"callout", lab:"LABEL", body:["line","line"]}
+     {h:"Heading", type:"qa",      items:[{q:"Question", a:"Answer"}]}
+     {h:"Heading", type:"answer",  lab:"LABEL", val:"125 km"}
+   ============================================================ */
+const CASES = [
+  {
+    id:"compliance-checker",
+    cat:"AI & Builds",
+    title:"A brand and compliance checker that reads content the way a regulator would",
+    sub:"A weekend build that codifies brand voice and FTC compliance rules into a rubric, then scores content against it automatically, catching violations a manual review would miss at scale.",
+    standfirst:"Regulated-content review doesn't scale by hiring more reviewers. At Capital One I spent years doing this by hand: checking marketing copy against brand voice and compliance rules line by line. This tool proves the same review can run automatically, at volume, with a human only where the AI genuinely isn't sure.",
+    sections:[
+      {h:"The problem", type:"callout", lab:"Why manual review breaks",
+        body:["A missed disclosure or an overclaim in regulated content isn't a style nit, it's a real liability. But manual review is slow and inconsistent across reviewers. The fix isn't more people, it's a rubric an AI can apply consistently, every time, at whatever volume content ships."]},
+      {h:"How it works", type:"funnel", steps:[
+        {s:"Codify the rules", d:"Brand voice guidelines and FTC compliance requirements turned into a written rubric, not left as tribal knowledge."},
+        {s:"Feed it real content", d:"Nine sample assets built to include both clean copy and deliberate violations."},
+        {s:"AI reviews against the rubric", d:"Claude checks every asset against every rule and returns structured, scored output."},
+        {s:"Flag or pass", d:"Each asset comes back flagged with the specific violation, or passed clean."},
+        {s:"Suggested fix", d:"Flagged content comes with an on-brand rewrite, not just a red X.", end:true}
+      ]},
+      {h:"What it catches", type:"metrics", cards:[
+        {k:"Off-voice copy", v:"Language that doesn't match the codified brand voice."},
+        {k:"Missing disclosure", v:"Paid or gifted content without the required disclosure."},
+        {k:"Overclaim", v:"Marketing language that promises more than the product delivers."},
+        {k:"Safety-guarantee language", v:"Claims that cross into implied guarantees, a compliance landmine."}
+      ]},
+      {h:"The result", type:"answer", lab:"Scored against a hand-built answer key", val:"9 / 9 correct"},
+      {h:"Why it matters", type:"prose", body:[
+        "I built and ran this end to end in a weekend: rubric, sample content, an answer key to grade it against, and a script that calls the Claude API and returns a structured report. It scored 9 out of 9 against the answer key, correctly catching both high-severity landmines, an undisclosed paid post and unsafe guarantee language, while correctly passing gifted-but-disclosed content that a stricter or lazier system would have wrongly flagged.",
+        "This is the same instinct that runs my day to day work: don't do the repeatable task by hand twice. Build the system once, let it carry the volume, and spend human judgment only on the genuinely ambiguous cases."]}
+    ]
+  },
+
+  {
+    id:"route-builder",
+    cat:"AI & Builds",
+    title:"A route-planning app built because the existing tools weren't good enough",
+    sub:"A full web app for planning mountain trail-running routes: real trail-snapping, elevation profiles, GPX export to a GPS watch, and a discovery mode that finds new loops near you.",
+    standfirst:"I train for a 50k trail race every year, and every route-planning tool I tried either didn't snap to real trail data or made discovering new terrain a chore. So I built my own, from scratch, with Claude Code as the pair programmer, and I've field-tested it on real mountain terrain in Colorado.",
+    sections:[
+      {h:"The problem", type:"callout", lab:"Why the existing tools fell short",
+        body:["Generic mapping tools draw straight lines, not the trail underfoot. Discovering new routes near a trailhead meant scrolling a map by hand and guessing at distance and elevation gain. I wanted click-to-build routes that actually follow real trails, and a way to discover new loops automatically."]},
+      {h:"What it does", type:"clean", items:[
+        "Click-to-build routes that snap to real trail data (via BRouter), not straight lines across a map.",
+        "Distance slider with an out-and-back mirror option, plus a live elevation profile as you build.",
+        "GPX export, imported directly into a COROS GPS watch for use on the trail.",
+        "Discover mode: geolocates you, pulls nearby trailheads, and generates loop candidates filtered by distance, difficulty, high point, and radius.",
+        "A mountains-only toggle that keeps only trailheads above 8,000 feet, cutting out low-elevation noise."]},
+      {h:"Under the hood", type:"metrics", cards:[
+        {k:"Stack", v:"Vite + vanilla JavaScript + MapLibre GL, no backend, no API keys required."},
+        {k:"Trail data", v:"BRouter for snap-to-trail routing."},
+        {k:"Trailhead data", v:"Overpass API for real trailhead locations."},
+        {k:"Weather", v:"Open-Meteo, all free public APIs with no cost to run."}
+      ]},
+      {h:"Proof it works", type:"prose", body:[
+        "I field-tested it on Mt. Flora, a known route via Berthoud Pass, as a control: the trail the app generated matched the actual terrain when I ran it, tracked live on the same GPS watch the GPX file was exported to.",
+        "It's still an active project. Every version gets tested on real terrain before I add the next feature, because I'd rather find the failure modes myself than have someone else find them for me."]},
+      {h:"See the code", type:"prose", body:["The full repo is public: <a class=\"linkout\" href=\"https://github.com/cfarnz/route-builder\" target=\"_blank\" rel=\"noopener\">github.com/cfarnz/route-builder →</a>"]}
+    ]
+  }
+];
+
+/* Optional: the question someone might actually ask about each case,
+   shown as a banner above the answer. */
+const PROMPTS = {
+  "compliance-checker": "Tell me about a time you built something with AI that solved a real problem, not just a demo.",
+  "route-builder": "What's something you've built recently that nobody asked you to build?"
+};
+
+/* ---------------- RENDER ---------------- */
+let active = "All";
+function getCats(){ return ["All", ...Array.from(new Set(CASES.map(c=>c.cat)))]; }
+
+const stats = document.getElementById('stats');
+function renderStats(){
+  const catCount = new Set(CASES.map(c=>c.cat)).size;
+  stats.innerHTML = `
+    <div class="stat"><div class="n">${CASES.length}</div><div class="l">Things built, shipped, and tested</div></div>
+    <div class="stat"><div class="n">${catCount}</div><div class="l">Category</div></div>`;
+}
+
+const filterbar = document.getElementById('filterbar');
+function renderFilters(){
+  filterbar.innerHTML = `<span class="label">Filter</span>` + getCats().map(cat=>{
+    const count = cat==="All"? CASES.length : CASES.filter(c=>c.cat===cat).length;
+    return `<button class="chip" aria-pressed="${active===cat}" data-cat="${cat}">${cat}<span class="c">${count}</span></button>`;
+  }).join('');
+  filterbar.querySelectorAll('.chip').forEach(b=>{
+    b.addEventListener('click',()=>{active=b.dataset.cat;renderFilters();renderList();});
+  });
+}
+
+const list = document.getElementById('list');
+function renderList(){
+  const items = CASES.filter(c=>active==="All"||c.cat===active);
+  if(!items.length){list.innerHTML='<div class="empty">No cases in this category</div>';return;}
+  list.innerHTML = items.map((c)=>{
+    const n = String(CASES.indexOf(c)+1).padStart(2,'0');
+    return `<button class="case-row" data-id="${c.id}">
+      <div class="code">${n}</div>
+      <div>
+        <div class="ttl">${c.title}</div>
+        <div class="sub">${c.sub}</div>
+      </div>
+      <div class="meta"><span class="tag">${c.cat}</span><span class="arrow">→</span></div>
+    </button>`;
+  }).join('');
+  list.querySelectorAll('.case-row').forEach(r=>{
+    r.addEventListener('click',()=>{location.hash = r.dataset.id;});
+  });
+}
+
+function renderSection(s, i){
+  const head = `<h3><span class="ix">${String(i+1).padStart(2,'0')}</span>${s.h}</h3>`;
+  let inner = '';
+  switch(s.type){
+    case 'prose':
+      inner = s.body.map(p=>`<p>${p}</p>`).join(''); break;
+    case 'clean':
+      inner = `<ul class="clean">${s.items.map(it=>`<li>${it}</li>`).join('')}</ul>`; break;
+    case 'funnel':
+      inner = `<div class="funnel">${s.steps.map((st,idx)=>`
+        <div class="step ${st.end?'end':''}">
+          <div class="dot">${idx+1}</div>
+          <div class="body"><div class="s">${st.s}</div><div class="d">${st.d}</div></div>
+        </div>${idx<s.steps.length-1?'<div class="connector"></div>':''}`).join('')}</div>`; break;
+    case 'metrics':
+      inner = `<div class="grid">${s.cards.map(c=>`<div class="mcard"><div class="k">${c.k}</div><div class="v">${c.v}</div></div>`).join('')}</div>`; break;
+    case 'callout':
+      inner = `<div class="callout">${s.lab?`<div class="lab">${s.lab}</div>`:''}${s.body.map(p=>`<p>${p}</p>`).join('')}</div>`; break;
+    case 'qa':
+      inner = `<div class="qa">${s.items.map((it,idx)=>`<div class="item"><div class="q"><span class="qn">Q${idx+1}</span><span>${it.q}</span></div><div class="a">${it.a}</div></div>`).join('')}</div>`; break;
+    case 'answer':
+      return `<div class="sec"><div class="answer-pill"><span class="l">${s.lab}</span><span class="v">${s.val}</span></div></div>`;
+  }
+  return `<div class="sec">${head}${inner}</div>`;
+}
+
+const reader = document.getElementById('reader');
+const article = document.getElementById('article');
+const readerCode = document.getElementById('readerCode');
+
+function openCase(id){
+  const c = CASES.find(x=>x.id===id);
+  if(!c) return;
+  const n = String(CASES.indexOf(c)+1).padStart(2,'0');
+  readerCode.textContent = `Case ${n}`;
+  const promptText = PROMPTS[c.id];
+  const promptBanner = promptText ? `
+    <div class="prompt-banner">
+      <div class="lab">A question this answers</div>
+      <p class="q">${promptText}</p>
+      <div class="ans">↓ How I'd answer</div>
+    </div>` : '';
+  article.innerHTML = `
+    <div class="code">Case ${n} · ${c.cat}</div>
+    <h2>${c.title}</h2>
+    <p class="standfirst">${c.standfirst}</p>
+    <div class="tagrow"><span class="tag">${c.cat}</span></div>
+    ${promptBanner}
+    ${c.sections.map((s,i)=>renderSection(s,i)).join('')}`;
+  reader.classList.add('open');
+  reader.scrollTop = 0;
+  document.body.style.overflow='hidden';
+  document.getElementById('backbtn').focus();
+}
+function closeCase(){
+  reader.classList.remove('open');
+  document.body.style.overflow='';
+  history.pushState("", document.title, window.location.pathname + window.location.search);
+}
+document.getElementById('backbtn').addEventListener('click',closeCase);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && reader.classList.contains('open')) closeCase();
+});
+window.addEventListener('hashchange',()=>{
+  const id = location.hash.replace('#','');
+  if(id && CASES.find(c=>c.id===id)) openCase(id); else closeCase();
+});
+
+/* ---------------- INIT ---------------- */
+function refreshAll(){ renderStats(); renderFilters(); renderList(); }
+refreshAll();
+if(location.hash){const id=location.hash.replace('#','');if(CASES.find(c=>c.id===id))openCase(id);}
+</script>
+</body>
+</html>
