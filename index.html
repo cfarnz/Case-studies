@@ -9,16 +9,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --paper:#ECE9E1;
-    --surface:#F6F4EE;
-    --surface-2:#E4E0D5;
-    --ink:#1A1B1E;
-    --slate:#56585E;
-    --faint:#83858B;
-    --rule:#D4CFC2;
-    --signal:#3538CD;
-    --signal-soft:#E4E4F6;
-    --ochre:#8A6A14;
+    --paper:#14161A;
+    --surface:#1C1F26;
+    --surface-2:#252932;
+    --ink:#E6E4DD;
+    --slate:#ABB0BA;
+    --faint:#7B818C;
+    --rule:#31353F;
+    --signal:#5B8CFF;
+    --signal-soft:#1E2A47;
+    --ochre:#D9A441;
     --maxw:1180px;
     --display:"Space Grotesk",system-ui,sans-serif;
     --body:"Newsreader",Georgia,serif;
@@ -141,7 +141,7 @@
   .mcard .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--signal);text-transform:uppercase}
   .mcard .v{font-size:16px;color:var(--ink);margin-top:7px;line-height:1.4}
 
-  .callout{background:var(--signal-soft);border:1px solid #c9c9ef;border-radius:12px;
+  .callout{background:var(--signal-soft);border:1px solid #34406b;border-radius:12px;
     padding:20px 22px;margin:4px 0}
   .callout .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
     color:var(--signal);margin-bottom:9px}
@@ -308,6 +308,34 @@ const CASES = [
         "It's still an active project. Every version gets tested on real terrain before I add the next feature, because I'd rather find the failure modes myself than have someone else find them for me."]},
       {h:"See the code", type:"prose", body:["The full repo is public: <a class=\"linkout\" href=\"https://github.com/cfarnz/route-builder\" target=\"_blank\" rel=\"noopener\">github.com/cfarnz/route-builder →</a>"]}
     ]
+  },
+
+  {
+    id:"capital-one-scaling",
+    cat:"Ops & Leadership",
+    title:"Scaling a marketing engine 4x, then absorbing the day it all got pulled",
+    sub:"Redesigned Capital One's campaign process to run at 4x volume, then watched a new EVP shelve a year of that work on a live call, and kept the team pointed at the goal instead of the loss.",
+    standfirst:"Two parts of the same story. First, the system I built: a process redesign that let my team run campaigns at 4x the previous output. Second, the moment that system's biggest bet got killed in front of the whole team, and what I did in the ten minutes after.",
+    sections:[
+      {h:"The system I built", type:"clean", items:[
+        "Redesigned the campaign process end to end: automation, cross-team playbooks, and tighter measurement frameworks.",
+        "Scaled campaign output 4x without a 4x headcount increase.",
+        "Increased marketing ROI 40% by building feedback loops the old process didn't have.",
+        "Built and ran MBR/QBR reporting for Director-level stakeholders, presenting performance and risk in executive forums."]},
+      {h:"Then the ground shifted", type:"callout", lab:"The moment",
+        body:["A year into building a new product and its full marketing campaign, thousands of hours of assets and backend approval workflows, a newly hired EVP from Amex got on a call with the whole team and pulled it. Full stop. Reevaluate from the top down. Some of the team took it hard in real time."]},
+      {h:"What I did in the room", type:"prose", body:[
+        "I pulled the team back from the emotional reaction and reframed it: we'd been rushed the first time around, and this was time to go back and do the things we didn't have time for originally. That reframe mattered more than any specific task I assigned that day.",
+        "My job in that moment wasn't to defend a year of work. It was to keep the team functional and pointed at the actual goal instead of the sunk cost."]},
+      {h:"What survived, what didn't", type:"metrics", cards:[
+        {k:"Backend workflows", v:"Mostly salvaged and carried forward into the rebuild."},
+        {k:"Marketing assets", v:"Total loss — the product name changed and so did how we spoke to the customer."},
+        {k:"Team morale", v:"Held together through the reframe, not through pretending the loss didn't sting."}
+      ]},
+      {h:"The outcome", type:"answer", lab:"What it became", val:"One of Capital One's flagship products"},
+      {h:"Why it matters", type:"prose", body:[
+        "The EVP's call turned out to be right. The product that eventually shipped has been genuinely successful. That's the uncomfortable part worth sitting with: sometimes the system you built well still needs to be torn up, and the actual job is staying useful to the team through that, not defending the work you're proud of."]}
+    ]
   }
 ];
 
@@ -315,7 +343,8 @@ const CASES = [
    shown as a banner above the answer. */
 const PROMPTS = {
   "compliance-checker": "Tell me about a time you built something with AI that solved a real problem, not just a demo.",
-  "route-builder": "What's something you've built recently that nobody asked you to build?"
+  "route-builder": "What's something you've built recently that nobody asked you to build?",
+  "capital-one-scaling": "Tell me about a time priorities shifted on you, hard, and how you handled it."
 };
 
 /* ---------------- RENDER ---------------- */
