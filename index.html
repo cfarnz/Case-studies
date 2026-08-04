@@ -340,6 +340,27 @@ const CASES = [
   },
 
   {
+    id:"apple-pay-pilot",
+    cat:"Ops & Leadership",
+    title:"Piloting Apple Pay in retail before it was a global rollout",
+    sub:"Ran the store-level pilot for Apple Pay's retail integration and fed field learnings back to corporate, the ground-level version of a process later scaled to Apple stores worldwide, then domestically.",
+    standfirst:"New payment tech doesn't fail in the lab, it fails at the register, when a real customer is standing there and a real employee has thirty seconds to make it work. My job was to run that first version for real, find where it broke, and get the fix upstream before it became everyone else's problem.",
+    sections:[
+      {h:"The problem", type:"callout", lab:"Why a pilot store mattered",
+        body:["A new payment method touches everything: the checkout flow, staff training, edge cases corporate can't see from a conference room. Before Apple Pay could scale to every store, someone had to run it for real, with real customers, and surface what actually broke."]},
+      {h:"What I ran", type:"clean", items:[
+        "Owned the store-level rollout: adapted the checkout flow, trained staff across sales and service teams to walk customers through a payment method most had never seen.",
+        "Worked both directions: ran daily retail operations locally while staying in the loop with the corporate teams building the feature.",
+        "Surfaced field-level friction, what confused customers, where staff hesitated, what corporate's assumptions missed, back up to the people building the global rollout."]},
+      {h:"Why it mattered", type:"prose", body:[
+        "This wasn't a demo. My store carried the actual risk: if the pilot went badly, that's the version of the story that reaches corporate. The upside of running it well is that the friction gets fixed once, at the pilot stage, instead of at every store when it scales.",
+        "The pattern is the same one that shows up in the other cases here: don't just execute what's handed down, feed what you're seeing back into the system so it gets better before more people depend on it."]},
+      {h:"The outcome", type:"prose", body:[
+        "The process my store ran fed into Apple Pay's global rollout, and then its domestic rollout, across Apple retail. I don't have hard adoption numbers from the pilot itself, that data lived with corporate, not the store, but the store-level process became part of how the rollout was executed elsewhere."]}
+    ]
+  },
+
+  {
     id:"capital-one-scaling",
     cat:"Ops & Leadership",
     title:"Scaling a marketing engine 4x, then absorbing the day it all got pulled",
@@ -374,6 +395,7 @@ const PROMPTS = {
   "compliance-checker": "Tell me about a time you built something with AI that solved a real problem, not just a demo.",
   "route-builder": "What's something you've built recently that nobody asked you to build?",
   "pulse-insights": "How do you turn qualitative, messy input into something a leadership team can actually act on?",
+  "apple-pay-pilot": "Tell me about a time you had to make something new work in the real world before anyone knew if it would.",
   "capital-one-scaling": "Tell me about a time priorities shifted on you, hard, and how you handled it."
 };
 
