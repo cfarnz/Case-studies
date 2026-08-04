@@ -311,6 +311,35 @@ const CASES = [
   },
 
   {
+    id:"pulse-insights",
+    cat:"AI & Builds",
+    title:"Turning messy developer survey comments into a leadership-ready digest",
+    sub:"A tool that tags raw, self-reported developer experience survey comments against a published research framework, then synthesizes them into the kind of narrative a leadership team can actually act on.",
+    standfirst:"Self-reported survey data is usually where good measurement goes to die: real signal buried in eighteen open-text comments nobody has time to read closely, let alone turn into a decision. This is the same move I've made for years running MBR/QBR prep off messy stakeholder input, applied to a domain-specific research framework instead of a spreadsheet.",
+    sections:[
+      {h:"The problem", type:"callout", lab:"Why raw survey text goes nowhere",
+        body:["Open-text survey comments carry the real signal, sentiment, specifics, exact language, but they don't scale by hand. A leader either skims a handful of comments and calls it a pattern, or the data just gets summarized into a single satisfaction score that erases everything useful in it."]},
+      {h:"How it works", type:"funnel", steps:[
+        {s:"Codify the framework", d:"Grounded the tool in a published developer-experience research model (feedback loops, cognitive load, flow state), not an invented taxonomy."},
+        {s:"Feed it real comments", d:"Eighteen simulated pulse-survey responses, a mix of genuine friction, genuine praise, and a few with no real signal, on purpose."},
+        {s:"AI tags each comment", d:"Claude classifies every comment against the framework's dimensions, without forcing a fit where the comment doesn't speak to one."},
+        {s:"Synthesize the digest", d:"Tagged comments get grouped by dimension and written up as a narrative, quotes included, not just a count."},
+        {s:"One recommendation", d:"The digest closes on exactly one focus area, grounded in what the data actually shows, not a wishlist.", end:true}
+      ]},
+      {h:"What it respects", type:"metrics", cards:[
+        {k:"Self-report only", v:"Explicitly scoped to what developers actually said, no fabricated system metrics."},
+        {k:"Restraint", v:"Comments with no real signal stay untagged instead of being forced into a category."},
+        {k:"No inflated claims", v:"Grounded in the framework's own honesty standard: real gains, not hype."}
+      ]},
+      {h:"The result", type:"answer", lab:"Tagged against a hand-built answer key", val:"18 / 18 correct"},
+      {h:"Why it matters", type:"prose", body:[
+        "The skill being demonstrated isn't survey tagging, it's the same move I've made for years as an operator: take messy qualitative input and turn it into a narrative leadership can act on. This tool just points that instinct at a specific research framework instead of a quarterly business review.",
+        "It also correctly declined to manufacture signal from four comments that genuinely had none, which mattered more to me than the three that flagged real friction. A tool that finds a pattern in everything isn't measuring anything."]},
+      {h:"See the code", type:"prose", body:["The full repo is public: <a class=\"linkout\" href=\"https://github.com/cfarnz/dx-pulse-insights\" target=\"_blank\" rel=\"noopener\">github.com/cfarnz/dx-pulse-insights →</a>"]}
+    ]
+  },
+
+  {
     id:"capital-one-scaling",
     cat:"Ops & Leadership",
     title:"Scaling a marketing engine 4x, then absorbing the day it all got pulled",
@@ -344,6 +373,7 @@ const CASES = [
 const PROMPTS = {
   "compliance-checker": "Tell me about a time you built something with AI that solved a real problem, not just a demo.",
   "route-builder": "What's something you've built recently that nobody asked you to build?",
+  "pulse-insights": "How do you turn qualitative, messy input into something a leadership team can actually act on?",
   "capital-one-scaling": "Tell me about a time priorities shifted on you, hard, and how you handled it."
 };
 
