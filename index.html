@@ -311,6 +311,33 @@ const CASES = [
   },
 
   {
+    id:"job-search-tracker",
+    cat:"AI & Builds",
+    title:"Turning a personal job-search script into a tool other people can actually use",
+    sub:"Took my own job application tracker and AI fit-scoring command, both hardcoded to just me, and rebuilt them as a real multi-user app: accounts, private data per person, and the same fit-check scoring method anyone can run against their own resume.",
+    standfirst:"I'd been running my own search out of a markdown file and a personal AI command that scored job postings against my resume and criteria. Both worked, but both only worked for me: file paths and criteria baked in. The interesting problem wasn't the UI, it was making the private, single-user parts genuinely private and per-person once other people were using the same app.",
+    sections:[
+      {h:"The problem", type:"callout", lab:"Why a personal script doesn't just \"open up\"",
+        body:["A tool built for one person usually has that person's assumptions wired straight through it: file paths, hardcoded criteria, no concept of \"whose data is this.\" Turning it into something friends could use meant real accounts and a real database, not just removing my name from a few strings."]},
+      {h:"What it does", type:"clean", items:[
+        "Real signup/login — each person's resume, search criteria, and application tracker are private to them.",
+        "An editable tracker: company, role, status, applied date, follow-up date, notes, all synced to the database, not local browser storage.",
+        "Fit Check: paste a job posting, get a fit percentage, honest gaps, and a recommendation, scored against your own resume using the same weighted-category method I use for my own search.",
+        "Save a fit-check result straight into your tracker as a new application."]},
+      {h:"Under the hood", type:"metrics", cards:[
+        {k:"Frontend", v:"Vite + vanilla JavaScript — same no-framework pattern as the route-planning app."},
+        {k:"Data & auth", v:"Supabase Postgres, with Row Level Security enforcing privacy at the database layer, not just in the UI."},
+        {k:"AI scoring", v:"A Supabase Edge Function calls the Claude API server-side, so the API key never reaches the browser."},
+        {k:"Hosting", v:"GitHub Pages, auto-deployed on push via GitHub Actions."}
+      ]},
+      {h:"What actually broke", type:"callout", lab:"Two real bugs, found by using it, not by reading the code",
+        body:["The first version failed silently in the browser: no CORS handling on the edge function meant every request died at preflight before my own logic ever ran. Fixed, then a second failure showed up, intermittently: the token budget was shared between the model's internal reasoning and its actual answer, so longer reasoning traces sometimes truncated the JSON response mid-object. Both only surfaced by clicking through the real app against a real account, not by reading the function once and assuming it worked."]},
+      {h:"Proof it works", type:"answer", lab:"Verified end to end against a live account", val:"Signup → tracker survives reload → fit check scores correctly"},
+      {h:"See the code", type:"prose", body:["The full repo is public: <a class=\"linkout\" href=\"https://github.com/cfarnz/job-search-tracker\" target=\"_blank\" rel=\"noopener\">github.com/cfarnz/job-search-tracker →</a>"]}
+    ]
+  },
+
+  {
     id:"pulse-insights",
     cat:"AI & Builds",
     title:"Turning messy developer survey comments into a leadership-ready digest",
@@ -394,6 +421,7 @@ const CASES = [
 const PROMPTS = {
   "compliance-checker": "Tell me about a time you built something with AI that solved a real problem, not just a demo.",
   "route-builder": "What's something you've built recently that nobody asked you to build?",
+  "job-search-tracker": "Tell me about a time you took something built for yourself and made it work for other people.",
   "pulse-insights": "How do you turn qualitative, messy input into something a leadership team can actually act on?",
   "apple-pay-pilot": "Tell me about a time you had to make something new work in the real world before anyone knew if it would.",
   "capital-one-scaling": "Tell me about a time priorities shifted on you, hard, and how you handled it."
