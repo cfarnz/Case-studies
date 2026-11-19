@@ -311,6 +311,50 @@ const CASES = [
   },
 
   {
+    id:"karta",
+    cat:"AI & Builds",
+    title:"Rewriting my own web app as a native iOS app, and proving the rewrite didn't change any numbers",
+    sub:"Karta is a native SwiftUI rewrite of my trail route planner, built for the three things a browser can't do on a ridge: offline map tiles, background GPS, and working with no signal. 252 tests, no backend, no API keys, no secrets.",
+    standfirst:"Rewrites are where projects go to die. The usual failure isn't that the new version doesn't work, it's that nobody can tell whether it still does the same thing. I had a web app I'd field-tested on real mountain terrain, and I wanted a native app without quietly changing anyone's mileage, elevation gain, or slope angle in the process. So I made agreeing with the old app a testable requirement rather than a hope.",
+    sections:[
+      {h:"The problem", type:"callout", lab:"Why rewrite something that already worked",
+        body:["The web app was good enough to plan on and bad enough to be useless in the field. A browser can't cache map tiles for a canyon with no service, can't hold a GPS fix with the screen off, and can't record a hike through an hour of lost signal. Those three limits are the entire reason the native app exists. Everything else about the rewrite was supposed to be a no-op, and the hard part was proving it."]},
+      {h:"How the port was validated", type:"funnel", steps:[
+        {s:"Run the original under node", d:"Executed the shipping JavaScript directly to produce ground-truth numbers for distance, gain, slope, aspect and air quality bands."},
+        {s:"Assert the Swift against those numbers", d:"Not against freshly derived arithmetic. A port that only agrees with its own math proves it's self-consistent, not that it's correct."},
+        {s:"Pin the disagreements too", d:"Where the web app was wrong, the Swift reproduces the wrong number on purpose and a test documents why, so the two never silently diverge."},
+        {s:"Field-test before adding anything", d:"Every version gets used on real terrain before the next feature goes in.", end:true}
+      ]},
+      {h:"Why that distinction matters", type:"prose", body:[
+        "A rewrite validated against itself tells you the new code is internally coherent. It tells you nothing about whether a user's route is still the same length. Testing against the version that actually shipped is the difference between \"the math works\" and \"nothing changed under anyone's feet.\"",
+        "The clearest example is elevation gain. The web app over-reports gain on dead-flat ground, about 1,312 feet across 200 flat points, because its noise filter only guards drift in one direction. I found the bug during the port. I also chose not to fix it yet, because a silent accuracy change would mean every saved route quietly disagreed with the app that produced it. Instead the behaviour is reproduced deliberately and pinned in a test that documents the flaw for whenever it gets addressed on purpose."]},
+      {h:"The architecture decision that made it testable", type:"metrics", cards:[
+        {k:"Pure core", v:"RouteBuilderCore imports no UIKit, no SwiftUI and no MapLibre. All logic, zero platform."},
+        {k:"One network seam", v:"Every provider talks through a single HTTPFetching protocol, so all nine data sources test offline against canned responses."},
+        {k:"252 tests, 35 suites", v:"Runs under swift test on macOS in about 26 milliseconds with no simulator boot."},
+        {k:"What it fixed", v:"In the web app the logic and the fetch calls were the same lines, which is why none of its provider behaviour was ever covered by a test."}
+      ]},
+      {h:"What it does", type:"clean", items:[
+        "Tap-to-build routes snapped to real trails via BRouter, with legs that fall back to a straight line and say so when no trail exists.",
+        "Slope and aspect overlays computed on device from DEM tiles, because no slope tile service exists to point at.",
+        "A drag-to-scrub elevation profile where the readout, the chart cursor and the map marker all track one finger.",
+        "Long-press any point for elevation, slope, aspect, weather, a three-day forecast, US air quality with a smoke trend, active NWS alerts, and the CAIC avalanche zone: five providers in parallel.",
+        "Discover generates candidate loops from nearby trailheads, filtered by distance, difficulty, high point and drive time.",
+        "Records a hike through pauses and signal loss, writes real gaps instead of drawing a straight line across them, and survives the app being killed mid-recording."]},
+      {h:"Built for the place it gets used", type:"callout", lab:"Failure is the normal case on a ridge",
+        body:["Nine public data sources, all keyless, cached on disk with per-source expiry from 15 minutes for weather alerts to a year for elevation, since terrain does not move. A fetch that fails with something already cached returns the stale value and tells you how old it is rather than failing. On the location card, each of the five providers degrades to an omitted section instead of a failed screen. Shipping no secrets and running no backend was a deliberate constraint: there is nothing to operate and nothing to rotate."]},
+      {h:"Writing down the rules", type:"prose", body:[
+        "Partway through I wrote the app a constitution: thirteen named principles it gets held to, plus an explicit list of debts I took on purpose. Some of them are just engineering hygiene. Several are product decisions I'd defend in a review.",
+        "<em>A recording is evidence, a route is a plan.</em> <em>Never estimate silently.</em> <em>Show the seams.</em> <em>One definition per number.</em> <em>The field is the deployment target.</em> <em>Verify in the real app, without a finger on the screen.</em>",
+        "That last one produced the most useful tool in the project. Most of the app is only reachable by tapping the screen, which a screenshot can't do, so there are now sixteen independent debug launch flags that drive it into any state from the command line: seed a known route, scrub the profile to a given point, open Discover with no GPS fix, inspect a specific coordinate. Verification stopped depending on me remembering to tap things in order."]},
+      {h:"What I'd want someone to take from it", type:"prose", body:[
+        "This isn't a story about learning Swift. It's 12,500 lines across 56 files, and most of the interesting decisions weren't about the language. They were about how to change something people rely on without breaking faith with it, where to put a seam so the thing stays testable, which bugs to fix now and which to document and leave alone, and how to make a system prove it works instead of asking to be trusted.",
+        "The honest limitations are published in the README alongside the features. There's no 3D terrain because MapLibre Native on iOS has no terrain API to call, and hillshade is the honest substitute. Slope and aspect come off a DEM, so the card names the provider and the resolution, since an angle read off a 90-metre grid and one off 1-metre lidar are different claims. And it is explicitly not an avalanche forecast: it shows reference data, and CAIC's own bulletin is the thing to act on.",
+        "I'd rather ship something that tells you what it doesn't know."]}
+    ]
+  },
+
+  {
     id:"job-search-tracker",
     cat:"AI & Builds",
     title:"Turning a personal job-search script into a tool other people can actually use",
