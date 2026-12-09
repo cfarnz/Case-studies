@@ -201,7 +201,9 @@
     <div class="mark"><b>Case Notebook</b> &nbsp;·&nbsp; Clay Farnsley</div>
     <div class="byline">
       <a href="mailto:cfarnz@gmail.com">cfarnz@gmail.com</a> &nbsp;·&nbsp;
-      <a href="https://www.linkedin.com/in/cfarnz">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/cfarnz">LinkedIn</a> &nbsp;·&nbsp;
+      <a href="https://github.com/cfarnz">GitHub</a> &nbsp;·&nbsp;
+      <a href="https://cfarnz.substack.com">Writing</a>
     </div>
   </div>
   <div class="wrap hero">
@@ -253,6 +255,84 @@
      {h:"Heading", type:"answer",  lab:"LABEL", val:"125 km"}
    ============================================================ */
 const CASES = [
+  {
+    id:"budget-llm-pilot",
+    cat:"AI Programs",
+    title:"Running operations on an institutional AI pilot where the hard part is deciding what AI should not answer",
+    sub:"An academic medical center's budget office is the proving ground for a campus-wide framework for building and governing institutional knowledge. I run operations on it. The pilot is in flight, so this entry is about how it is built and governed, not about results it has not produced yet.",
+    standfirst:"Most AI projects inside large institutions fail in the same place. Not the model, not the retrieval, not the interface. They fail because nobody decided in advance which questions the system is allowed to answer, who owns the answer when it is wrong, and what happens to the questions that should never have gone to a machine. This pilot treats those three decisions as the actual deliverable. The chatbot is the easy part.",
+    sections:[
+      {h:"What the pilot is actually for", type:"callout", lab:"The deliverable is a framework, not an assistant",
+        body:["The first campus deliverable is a repeatable process for building and governing institutional knowledge. Budget is the proving ground because its rules are written down, its data has named owners, and its questions repeat. Prove the model there, reuse the foundation, and the end state is one trusted doorway to campus knowledge instead of a different assistant per department. That framing changes what success looks like. A working pilot that cannot be handed to HR or Research is a failure even if its answers are good."]},
+      {h:"The decision that does the most work", type:"funnel", steps:[
+        {s:"Business process questions", d:"No structured data behind them and the answer is the same for everyone. \"What is the carryforward process?\" These are documentation problems, and they are where retrieval genuinely wins."},
+        {s:"Self-serve analytics questions", d:"Structured data behind them and the answer changes per user. \"How much carryforward do I have?\" These need a query path and a permission model, not prose."},
+        {s:"Both", d:"Personalized and queryable at once. \"Why is available budget lower than last year?\" The expensive category, because it needs the documentation and the data to agree."},
+        {s:"Human only", d:"Too much nuance and judgment to belong in an AI interface at all. \"How should I plan my budget next year?\" Routed to a person on purpose, and recorded as such.", end:true}
+      ]},
+      {h:"Why the fourth category is the one that matters", type:"prose", body:[
+        "Not every question warrants a dashboard and not every question belongs in an AI interface. Writing that down before the build starts is the difference between a tool people trust and a tool people quietly stop using after it confidently answers something it had no business answering.",
+        "The triage runs as an intake decision tree. Each question that comes out of discovery gets routed to one of three places: a structured data build, a documentation template that goes into the governed knowledge layer, or an existing human process. Having a named destination for \"this one is not an AI problem\" is what keeps scope from drifting, and it is the part of the design I would defend hardest in a review."]},
+      {h:"How the foundation gets built", type:"metrics", cards:[
+        {k:"Engage and listen", v:"Structured interviews with data trustees, subject matter experts, and the people who actually ask the questions."},
+        {k:"Define and document", v:"Business definitions, policies, procedures, and rules written down before anything indexes them."},
+        {k:"Build the foundation", v:"Catalogued definitions, named ownership per source, and an agreed list of what counts as a trusted source."},
+        {k:"Organize and curate", v:"A tagged and classified content library, so retrieval runs over curated material rather than whatever exists."},
+        {k:"Enable retrieval", v:"A retrieval layer indexed over the governed sources, which is the point at which it starts to look like an AI project to everyone else."},
+        {k:"Validate and test", v:"Expert validation on accuracy, plus security and usability, before anyone is told to rely on it."},
+        {k:"Measure and scale", v:"Package the process, templates, and assets so the next domain does not start over."}
+      ]},
+      {h:"Who owns what the system can say", type:"callout", lab:"Governance is a people decision, not a config file",
+        body:["The guiding principle is that the data trustees and subject matter experts own what the platform can and cannot retrieve and share. Not the project team, and not whoever built the index. That sounds procedural until something is wrong in production, at which point it is the only thing that makes the fix fast. There is a named person for every source, and the question of whether an answer should exist goes to them rather than to a committee."]},
+      {h:"What I run", type:"clean", items:[
+        "Operations on the pilot: the meeting rhythm, the intake of candidate questions, and the record of what got decided and by whom.",
+        "Same-day written recaps after each working session, with an owner and a date on every decision line, a standing \"still open\" section, and one strategic question raised in writing.",
+        "Pushing for the two measurements that most pilots skip. A current-state baseline captured before the pilot moves, because time saved against an unmeasured baseline is a claim nobody can check. And a named owner for the triage workflow itself.",
+        "Keeping the reuse requirement alive in rooms that would rather ship something good for Budget and move on."]},
+      {h:"The honest status", type:"answer", lab:"Where it stands", val:"In flight. Framework defined, discovery underway, outcomes not yet claimable"},
+      {h:"What I would want someone to take from it", type:"prose", body:[
+        "I am not going to tell you this saved a number of hours, because the baseline is still being argued for and I would rather say that than invent a figure. What I can say is what the work is. It is deciding the boundary of a system before building it, getting named humans to own the parts a model cannot be accountable for, and writing down the decisions in a form that survives people leaving the project.",
+        "I have made the same argument on a smaller scale with my own tools, where I wrote the answer key before I trusted the output. This is that discipline inside an institution with real governance requirements and a public mission, which is a meaningfully harder version of the problem.",
+        "The work has visibility up to the chancellor level. That raises the cost of a confidently wrong answer, which is exactly why the human-only category exists."]}
+    ]
+  },
+
+  {
+    id:"all-hands-ai-talk",
+    cat:"AI Programs",
+    title:"Presenting past the prompt box, and cutting my own best slide to keep the talk coherent",
+    sub:"A twenty-minute slot at a Vice Chancellor's monthly all-hands, delivered October 2026. Nineteen slides on the difference between writing prompts and actually integrating AI into daily work. The editing decisions were harder than the building ones.",
+    standfirst:"The all-hands two months earlier had staff demoing AI, and all of it was prompt writing. Clever inputs, one-off outputs, nothing that persisted past the session. That gap was the opening. I told leadership I wanted the slot rather than asking whether I could have it, which for me was the harder part of the whole project.",
+    sections:[
+      {h:"The argument", type:"funnel", steps:[
+        {s:"Prompt", d:"Where almost everyone in the room already was. A good question typed into a box, answered once, then retyped next week."},
+        {s:"Skill", d:"The same prompt turned into a reusable command with rules baked in. The one I showed refuses to invent anything and marks what it does not know as unknown rather than filling the gap."},
+        {s:"Connection", d:"Tools reading calendar and documents directly, so the work stops being copy and paste between a browser tab and the actual job.", end:true}
+      ]},
+      {h:"The commands I showed", type:"metrics", cards:[
+        {k:"Project brief", v:"Turns a messy ask into a structured brief. Refuses to invent facts and marks gaps as unknown instead of guessing."},
+        {k:"Status roll-up", v:"Turns scattered updates into one fixed format. Sorts by trouble rather than alphabetically, and carries a written test for each status."},
+        {k:"The part people missed", v:"The roll-up has a private section that flags thin projects and anything stuck at the same status three cycles running. That is the useful half."}
+      ]},
+      {h:"The slide I cut, and why", type:"callout", lab:"Coherence beat strength",
+        body:["My strongest piece of evidence was a compliance checker I had built and then tested against an answer key I wrote first. On a triage list ranked by what to drop if I ran long, it was the last thing I would have cut. I cut it anyway, because the talk had turned personal and that project read as work-shaped. The audience did not need to be convinced I could build something. They needed to see the difference between a prompt and a system, and the checker was pulling attention toward a different argument."]},
+      {h:"What that cost, and what covered it", type:"prose", body:[
+        "Cutting it removed the talk's only direct evidence that I test or measure anything. At an academic medical center that was the slide for the skeptics in the room, so losing it was a real cost and not a free simplification.",
+        "Two things covered the gap. The closing slide on where this does not go stayed in and was never up for negotiation, because a talk that only shows upside at a research institution earns the skepticism it gets. And the project still appeared as one entry on a grid of repositories, so it was visible without taking a page of its own.",
+        "I also kept the portable version of the lesson, which is write the answers down first and then check, as a single line rather than a slide."]},
+      {h:"Preparing for the room, not the deck", type:"clean", items:[
+        "Audited every speaker note before publishing a presenter copy and found exactly one genuinely private line. Replaced the enumeration with a general warning and kept the do-not-show instruction at full force.",
+        "Shipped two versions on purpose. A presenter copy carrying cut tiers and pacing cues, and a clean attendee copy with every note stripped. Different favicons so the browser tabs were distinguishable on stage.",
+        "Scrubbed every screenshot of real colleague names and real work items before any of it went on a projector, replacing them with invented but plausible equivalents.",
+        "Tested the delivery mechanics rather than assuming them: keyboard focus, where the notes render, whether fullscreen is permitted, and how the typefaces fall back on the machine in the room.",
+        "Timed it at roughly fifteen minutes of material against a twenty minute slot, with three pacing gates that only trigger when behind."]},
+      {h:"How it went", type:"answer", lab:"Delivered October 2026", val:"Nineteen slides. Went well, and the work is cleared to discuss publicly"},
+      {h:"What I would want someone to take from it", type:"prose", body:[
+        "The building was not the hard part. The hard parts were asking for the slot, cutting my best slide for a reason that had nothing to do with its quality, and deciding exactly how much of my own notes a colleague could read without it being a problem.",
+        "The most reusable thing in the talk was the closing slide about limits. If you present AI work to people whose job is rigor, the boundary you draw around it is what buys the rest of the argument."]}
+    ]
+  },
+
   {
     id:"compliance-checker",
     cat:"AI & Builds",
@@ -464,6 +544,9 @@ const CASES = [
 /* Optional: the question someone might actually ask about each case,
    shown as a banner above the answer. */
 const PROMPTS = {
+  "budget-llm-pilot": "Tell me about a time you had to set the boundaries of a system before building it.",
+  "all-hands-ai-talk": "Tell me about a time you had to cut work you were proud of.",
+  "karta": "Tell me about a time you rewrote something people relied on without breaking it.",
   "compliance-checker": "Tell me about a time you built something with AI that solved a real problem, not just a demo.",
   "route-builder": "What's something you've built recently that nobody asked you to build?",
   "job-search-tracker": "Tell me about a time you took something built for yourself and made it work for other people.",
@@ -480,8 +563,8 @@ const stats = document.getElementById('stats');
 function renderStats(){
   const catCount = new Set(CASES.map(c=>c.cat)).size;
   stats.innerHTML = `
-    <div class="stat"><div class="n">${CASES.length}</div><div class="l">Things built, shipped, and tested</div></div>
-    <div class="stat"><div class="n">${catCount}</div><div class="l">Category</div></div>`;
+    <div class="stat"><div class="n">${CASES.length}</div><div class="l">Cases, start to finish</div></div>
+    <div class="stat"><div class="n">${catCount}</div><div class="l">Categories</div></div>`;
 }
 
 const filterbar = document.getElementById('filterbar');
